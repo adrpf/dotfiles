@@ -149,6 +149,29 @@ function ros-setup() {
   unfunction ros-setup
 }
 
+gwt() {
+  local selected
+  selected=$(git worktree list --porcelain | awk '
+    /^worktree / { path = substr($0, 10) }
+    /^HEAD /     { hash = substr($2, 1, 8) }
+    /^branch /   { branch = substr($0, 19) }
+    /^prunable/  { skip = 1 }
+    /^bare$/     { skip = 1 }
+    /^$/ {
+      if (!skip && path != "") {
+        name = branch ? branch : "detached@" hash
+        n = split(path, p, "/")
+        short = n > 4 ? "…/" p[n-2] "/" p[n-1] "/" p[n] : path
+        printf "%-40s %s\t%s\n", name, short, path
+      }
+      path = branch = hash = ""
+      skip = 0
+    }
+  ' | fzf --delimiter=$'\t' --with-nth=1 --reverse) || return
+
+  cd "${selected#*$'\t'}"
+}
+
 export ROS_DOMAIN_ID=7
 
 export NVM_DIR="$HOME/.nvm"

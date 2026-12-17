@@ -1,7 +1,7 @@
 git:
-  pagers:
+  diffRenderers:
     - colorArg: always
-      pager: delta --paging=never --line-numbers
+      command: delta --paging=never --line-numbers
 gui:
   theme:
     activeBorderColor:
@@ -23,5 +23,5 @@ gui:
       - '#cdd6f4'
     searchingActiveBorderColor:
       - '#f9e2af'
-  authorColors:
-    '*': '#b4befe'
+    authorColors:
+      '*': '#b4befe'
