@@ -25,7 +25,7 @@ mkdir -p ~/.config/nix && printf 'experimental-features = nix-command flakes\n' 
 ## Setup
 
 ```bash
-git clone git@github.com:adripfi/dotfiles.git ~/.dotfiles
+git clone git@github.com:adrpf/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 nix run github:nix-community/home-manager -- switch --flake .#apfisterer
 ```

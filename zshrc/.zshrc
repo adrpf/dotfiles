@@ -36,6 +36,7 @@ source_first \
   "$HOME/.oh-my-zsh/custom/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
 
 source_first \
+  "$HOME/.nix-profile/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh" \
   "$HOME/.nix-profile/share/zsh/site-functions/fast-syntax-highlighting.plugin.zsh" \
   "$HOME/.nix-profile/share/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh" \
   "$HOME/.oh-my-zsh/custom/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"
